@@ -1,6 +1,11 @@
 let display = document.getElementById("display");
+let novoCalculo = false;
 
 function adicionar(valor) {
+  if (novoCalculo) {
+    display.value = "";
+    novoCalculo = false;
+  }
   display.value += valor;
 }
 
@@ -15,6 +20,7 @@ function apagar() {
 function calcular() {
   try {
     display.value = eval(display.value);
+    novoCalculo = true; // 👈 ativa após calcular
   } catch {
     display.value = "Erro";
   }
